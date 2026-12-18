@@ -1,0 +1,12 @@
+{
+  "description": "Minimal build performance repro for weapp-vite + wevu",
+  "miniprogramRoot": "dist/",
+  "compileType": "miniprogram",
+  "setting": {
+    "minified": false,
+    "es6": true,
+    "postcss": false,
+    "compileHotReLoad": false
+  },
+  "appid": "touristappid"
+}

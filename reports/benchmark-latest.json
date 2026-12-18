@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "timestamp": "2026-12-18T15:52:42.316Z",
+    "weappViteVersion": "7.14.0",
+    "wevuVersion": "7.14.0",
+    "node": "v26.15.1",
+    "platform": "darwin arm64",
+    "distFileCount": 537
+  },
+  "scenarios": {
+    "control": {
+      "node": "v26.15.1",
+      "nativeSlotContext": false,
+      "coldBuildMs": 6130.755,
+      "distFileCount": 537,
+      "devColdStartMs": 3865.5313749999996,
+      "pageEditWallMs": 1230.5989580000005,
+      "pageEditWallRuns": [
+        1190.6143329999995,
+        1227.4361660000013,
+        1273.7463750000006
+      ],
+      "pageEditInternalMs": 1111.18,
+      "pageEditInternalRuns": [
+        1088.96,
+        1119.74,
+        1124.84
+      ],
+      "sharedEditWallMs": 1493.6607089999998,
+      "sharedEditInternalMs": 1357.13
+    },
+    "pipelineOnly": {
+      "node": "v26.15.1",
+      "nativeSlotContext": false,
+      "coldBuildMs": 4188.84375,
+      "distFileCount": 537,
+      "devColdStartMs": 3063.8924160000006,
+      "pageEditWallMs": 850.665777666667,
+      "pageEditWallRuns": [
+        858.7582500000008,
+        910.3571250000005,
+        782.8819579999999
+      ],
+      "pageEditInternalMs": 730.6999999999999,
+      "pageEditInternalRuns": [
+        739.48,
+        753.21,
+        699.41
+      ],
+      "sharedEditWallMs": 948.0695830000004,
+      "sharedEditInternalMs": 802.47
+    },
+    "baseline": {
+      "node": "v26.15.1",
+      "nativeSlotContext": true,
+      "coldBuildMs": 25514.503917000002,
+      "distFileCount": 537,
+      "devColdStartMs": 25248.915375000004,
+      "pageEditWallMs": 1619.7685553333333,
+      "pageEditWallRuns": [
+        1655.606040999999,
+        1698.6596250000002,
+        1505.0400000000009
+      ],
+      "pageEditInternalMs": 1489.2866666666669,
+      "pageEditInternalRuns": [
+        1456.67,
+        1560.64,
+        1450.55
+      ],
+      "sharedEditWallMs": 20380.725875000004,
+      "sharedEditInternalMs": 20330.4
+    },
+    "prA": {
+      "node": "v26.15.1",
+      "nativeSlotContext": true,
+      "coldBuildMs": 7058.52,
+      "distFileCount": 537,
+      "devColdStartMs": 5642.103792,
+      "pageEditWallMs": 1429.6194030000006,
+      "pageEditWallRuns": [
+        1374.5083749999994,
+        1592.0870000000014,
+        1322.262834000001
+      ],
+      "pageEditInternalMs": 1304.51,
+      "pageEditInternalRuns": [
+        1278.53,
+        1446.26,
+        1188.74
+      ],
+      "sharedEditWallMs": 3152.2497500000027,
+      "sharedEditInternalMs": 2991.06
+    },
+    "prAB": {
+      "node": "v26.15.1",
+      "nativeSlotContext": true,
+      "coldBuildMs": 4855.757417,
+      "distFileCount": 537,
+      "devColdStartMs": 4391.5515829999995,
+      "pageEditWallMs": 1099.821791333333,
+      "pageEditWallRuns": [
+        1507.9551659999997,
+        934.5597500000003,
+        856.9504579999993
+      ],
+      "pageEditInternalMs": 972.4566666666666,
+      "pageEditInternalRuns": [
+        1328.61,
+        794.3,
+        794.46
+      ],
+      "sharedEditWallMs": 2794.33525,
+      "sharedEditInternalMs": 2719.99
+    }
+  }
+}

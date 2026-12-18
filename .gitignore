@@ -1,0 +1,8 @@
+node_modules
+dist
+.weapp-vite
+.bench-profiles
+.bench-tmp
+*.cpuprofile
+project.private.config.json
+.DS_Store

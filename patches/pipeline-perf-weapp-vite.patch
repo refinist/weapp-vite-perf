@@ -1,0 +1,208 @@
+diff --git a/dist/createCompilerContextInstance-5cf193de.mjs b/dist/createCompilerContextInstance-5cf193de.mjs
+index 2944e93..acf5793 100644
+--- a/dist/createCompilerContextInstance-5cf193de.mjs
++++ b/dist/createCompilerContextInstance-5cf193de.mjs
+@@ -5,7 +5,7 @@ import { a as getProjectConfigFileName, c as getProjectPrivateConfigFileName, d
+ import { _ as resolveVueComponentsDefaultPath, a as createDevOutputMatcher, d as WEAPP_VITE_INTERNAL_DIRNAME, f as isProductionBuildWithInternalSupportFiles, g as resolveTypedComponentsDefaultPath, h as resolveLayoutTypesDefaultPath, i as createDevEnvWatchFiles, l as resolvePollingWatchOptions, m as resolveHtmlCustomDataDefaultPath, n as createDevConfigDependencyFiles, o as createViteWatchIgnored, p as resolveBaseDir, r as createDevConfigWatchFiles, s as isDevConfigWatchFile, t as assertDevOutputDirectory, u as DEFAULT_AUTO_IMPORT_MANIFEST_FILENAME } from "./options-01e2ec20.mjs";
+ import { a as takeHostRestartData, c as getDevServerCloseRecord, n as setHostRestartData, s as getDevShutdownScope, t as bindHostLifecycle } from "./lifecycle-fa0218a2.mjs";
+ import { $ as restoreOwnedIdeAssetWatch, A as addHostWatchTargets, At as isRegexp, B as resolveMainBuildDependencyPatterns, Bt as collectRequireTokens, C as createWxmlWatchFileResolver, Ct as isAutoRoutesGeneratedDirectoryName, D as isWxmlDependency, Dt as resolveWeappAutoRoutesConfig, E as getWxmlWatchFiles, Et as resolveAutoRoutesManagedOutputPaths, F as createBuildWatchFilter, Ft as analyzeScript$1, G as resolveTargetDependencies, Gt as collectComponentPropsFromCode, H as resolveNpmBuildCandidateDependencyRecordSync, Ht as mayContainPlatformApiIdentifierByText, I as dedupeNpmDependencies, It as analyzeScripts, Jt as hasBuildModule, K as packageSearchOptions, Kt as collectBuildStartIds, L as hasLocalSubPackageNpmConfig, Lt as isPlatformApiIdentifier, M as createViteWatchBridge, Mt as isEmptyObject$1, Nt as resolvedComponentName, O as shareWxmlDependencies, Ot as createAutoRoutesMatcher, P as compileIgnored, Pt as analyzeNpmChunksWithNative, Q as restoreLockedIdeAssetWatch, Qt as createDebugger, R as resolveConfiguredNpmDependencyPatterns, Rt as resolveAstEngine, S as commitWxmlDependencies, St as shouldStartAutoRoutesWatcher, T as failWxmlDependencies, Tt as isAutoRoutesGeneratedRelativePath, U as resolveNpmDistDirName, Ut as platformApiIdentifiers, V as resolveNpmBuildCandidateDependenciesSync, Vt as mayContainStaticRequireLiteral, W as resolveNpmStrategyMode, Wt as collectOnPageScrollPerformanceWarnings, X as isBorrowedHmrRuntimeSession, Xt as isLogicalEntrySource, Y as getHmrRuntimeSession, Yt as hasDevModule, Z as recoverStaleIdeAssetWatchLease, Zt as normalizeSourceId$1, _ as notifyDevModuleGraphHost, _t as isAutoRoutesWatchFile, a as markOwnedPlugins, at as resolveIdePrivateConfigPath, b as beginWxmlDependencies, bt as resolveAutoRoutesVirtualId, c as recordHmrProfileDuration, ct as readIdeConfig, d as resolveHmrProfileJsonEnvOption, dt as WEVU_AUTO_ROUTES_RESOLVED_MODULE_ID$1, et as withClassicIdeConfigLock, f as resolveHmrProfileJsonPath, ft as addAutoRoutesWatchTargets, g as hasDevModuleGraphHost, gt as invalidateAutoRoutesVirtualModules, ht as createAutoRoutesSidecarWatcher, i as markOwnedPlugin, it as ideAssetWatchLeasePath, j as createNativeWatchBridge, jt as debug$3, k as deduplicateCleanupErrors, kt as isCSSRequest, l as recordHmrProfileOperation, lt as createPackageImportsQueryPlugin, m as createSidecarModuleCode, mt as collectAutoRoutesWatchDirs, n as createDevModuleGraphProvider, nt as writeClassicIdeConfig, o as createHmrProfileCheckpoint, ot as formatIdeConfig, p as createLogicalEntryModuleCode, pt as collectAutoRoutesReloadModules, q as attachHmrRuntimeSession, qt as collectDevStartNodes, r as createOwnedPluginGeneration, rt as classicIdeConfigLeasePath, s as createHmrProfileEventId, st as parseIdeConfig, tt as writeAtomic, u as resolveActiveHmrProfileJsonPath, ut as RESOLVED_VIRTUAL_ID, v as reportDevModuleGraphBuild, vt as isAutoRoutesWatchMode, w as deferWxmlDependencyCommit, wt as isAutoRoutesGeneratedPath, x as clearWxmlDependencies, xt as resolveAutoRoutesWatchChangeEvent, y as bindWxmlDependencyWatch, yt as resolveAutoRoutesHotUpdateAction, z as resolveDeclaredNpmDependencies, zt as analyzeScriptSetupImportsFromCode } from "./devProvider-742aa234.mjs";
+-import { n as withRealpathScope, t as resolveRealpath } from "./realpathScope-71957dfa.mjs";
++import { i as invalidateBuildRealpath, n as withRealpathScope, r as beginBuildRealpathCache, t as resolveRealpath } from "./realpathScope-71957dfa.mjs";
+ import { a as parseSidecarModuleId, c as resolveVirtualModuleId, i as parseLogicalEntryId, o as parseSidecarSourceMetadata, r as createSidecarSourceSpecifier, s as parseSidecarSourceRequest, t as createLogicalEntryId } from "./protocol-1f449664.mjs";
+ import { a as replaceCompilerSourceSnapshotView, c as findJsEntry, d as findVueEntry, f as isJsOrTs, h as touch, i as getCompilerSourceSnapshotView, l as findJsonEntry, n as getCompilerSourceResolutions, o as changeFileExtension, p as isTemplate, r as getCompilerSourceSnapshot, s as findCssEntry, t as extractConfigFromVue, u as findTemplateEntry, v as inlineAutoRoutesImports } from "./file-dc7a9531.mjs";
+ import { a as supportedCssLangs, c as ALL_NATIVE_STYLE_RESOLVER_EXTENSIONS, d as isNativeTemplateSource, f as isSourceStyleExtension, i as scriptExtensions, n as configExtensions, o as templateExtensions, r as jsExtensions, s as vueExtensions } from "./constants-e6575a88.mjs";
+@@ -173,10 +173,9 @@ function createModuleGraphService() {
+ 		else collectFromBuildGraph(file, affected);
+ 		return affected;
+ 	});
+-	const warmDevModule = async (id, server, binding) => {
++	const warmDevModule = async (id, server, binding, visited) => {
+ 		if (!server.transformRequest) return;
+ 		const queue = [id];
+-		const visited = /* @__PURE__ */ new Set();
+ 		for (let index = 0; index < queue.length; index += 1) {
+ 			if (devServerBinding !== binding) return;
+ 			const target = queue[index];
+@@ -324,7 +323,8 @@ function createModuleGraphService() {
+ 			const binding = devServerBinding;
+ 			if (!server || !usesUnbundledDevGraph() || typeof context.getModuleIds !== "function") return;
+ 			const logicalEntryIds = Array.from(context.getModuleIds()).filter((id) => parseLogicalEntryId(id));
+-			await Promise.all(logicalEntryIds.map((id) => warmDevModule(id, server, binding)));
++			const visited = /* @__PURE__ */ new Set();
++			await Promise.all(logicalEntryIds.map((id) => warmDevModule(id, server, binding, visited)));
+ 		},
+ 		getTransformDependencies(sourceId) {
+ 			if (!transformDependencies.size) return [];
+@@ -58501,9 +58501,11 @@ function createCoreLifecyclePlugin(state) {
+ 	const isNativeWebRuntimeInjectModuleId = createNativeWebRuntimeModuleMatcher({ resolveImplementationRoot: () => nativeWebApisImplementationRoot });
+ 	const buildEnd = createBuildEndHook(state);
+ 	const buildStart = createBuildStartHook(state);
++	const watchChangeHook = createWatchChangeHook(state);
+ 	let releaseServer;
+ 	let releaseStyleUpdate;
+ 	let releaseEntryRegistration;
++	let releaseBuildRealpath;
+ 	const releaseStyleGeneration = (success) => {
+ 		releaseStyleUpdate?.(success);
+ 		releaseStyleUpdate = void 0;
+@@ -58525,6 +58527,8 @@ function createCoreLifecyclePlugin(state) {
+ 		},
+ 		async buildStart() {
+ 			clearNativeEntryAssetOwners(state.ctx, this?.environment);
++			releaseBuildRealpath?.();
++			releaseBuildRealpath = beginBuildRealpathCache();
+ 			releaseEntryRegistration?.();
+ 			releaseEntryRegistration = void 0;
+ 			releaseStyleGeneration(false);
+@@ -58534,13 +58538,18 @@ function createCoreLifecyclePlugin(state) {
+ 				releaseEntryRegistration = state.entryChunkLifecycle ? bindEntryChunkLifecycle(this?.environment ?? state.ctx, state.entryChunkLifecycle) : void 0;
+ 				return await buildStart.call(this);
+ 			} catch (error) {
++				releaseBuildRealpath?.();
++				releaseBuildRealpath = void 0;
+ 				releaseEntryRegistration?.();
+ 				releaseEntryRegistration = void 0;
+ 				releaseStyleGeneration(false);
+ 				throw error;
+ 			}
+ 		},
+-		watchChange: createWatchChangeHook(state),
++		watchChange(id, change) {
++			invalidateBuildRealpath();
++			return watchChangeHook.call(this, id, change);
++		},
+ 		options: {
+ 			order: "post",
+ 			handler: createOptionsHook(state)
+@@ -58612,12 +58621,18 @@ function createCoreLifecyclePlugin(state) {
+ 			sequential: true,
+ 			async handler(error) {
+ 				state.entryChunkLifecycle?.endBuild();
+-				if (error) releaseStyleGeneration(false);
++				if (error) {
++					releaseBuildRealpath?.();
++					releaseBuildRealpath = void 0;
++					releaseStyleGeneration(false);
++				}
+ 				return await buildEnd.call(this);
+ 			}
+ 		},
+ 		closeBundle() {
+ 			clearNativeEntryAssetOwners(state.ctx, this?.environment);
++			releaseBuildRealpath?.();
++			releaseBuildRealpath = void 0;
+ 			releaseEntryRegistration?.();
+ 			releaseEntryRegistration = void 0;
+ 			if (state.resolvedConfig?.build?.write === false) releaseStyleGeneration(true);
+@@ -58625,6 +58640,8 @@ function createCoreLifecyclePlugin(state) {
+ 		},
+ 		closeWatcher() {
+ 			clearNativeEntryAssetOwners(state.ctx, this?.environment);
++			releaseBuildRealpath?.();
++			releaseBuildRealpath = void 0;
+ 			releaseEntryRegistration?.();
+ 			releaseEntryRegistration = void 0;
+ 			releaseStyleGeneration(false);
+@@ -58687,6 +58704,11 @@ function createRequireAnalysisPlugin(state) {
+ 			async handler(code, id, options) {
+ 				try {
+ 					const dynamicImports = resolveDynamicImports();
++					if (!code.includes("require") && (dynamicImports !== "native" || !/\bimport\s*\(/.test(code))) return {
++						code,
++						map: null,
++						meta: { requireAsyncDependencies: [] }
++					};
+ 					const moduleType = options?.moduleType ?? (cleanModuleId(id).endsWith(".ts") ? "ts" : "js");
+ 					const lang = moduleType === "ts" ? "ts" : moduleType === "tsx" ? "tsx" : moduleType === "jsx" ? "jsx" : "js";
+ 					const ast = this.parse(code, { lang });
+diff --git a/dist/package-d89c88be.mjs b/dist/package-d89c88be.mjs
+index 0ef12df..f48cc6e 100644
+--- a/dist/package-d89c88be.mjs
++++ b/dist/package-d89c88be.mjs
+@@ -198,10 +198,12 @@ const sharedChunkDiagnostics = /* @__PURE__ */ new Map();
+ const takeImportersMap = /* @__PURE__ */ new Map();
+ const forceDuplicateSharedChunks = /* @__PURE__ */ new Set();
+ const sharedChunkNameCache = /* @__PURE__ */ new Map();
++let effectivePrefixCacheByCtx = /* @__PURE__ */ new WeakMap();
+ function resetTakeImportRegistry(options = {}) {
+ 	takeImportersMap.clear();
+ 	forceDuplicateSharedChunks.clear();
+ 	sharedChunkDiagnostics.clear();
++	effectivePrefixCacheByCtx = /* @__PURE__ */ new WeakMap();
+ 	if (!options.preserveSharedChunkNameCache) sharedChunkNameCache.clear();
+ }
+ function getTakeImporters(moduleId) {
+@@ -772,8 +774,19 @@ function summarizeImportPrefixes(options) {
+ 	const { ctx, importers, relativeAbsoluteSrcRoot, subPackageRoots, forceDuplicateTester } = options;
+ 	const summary = {};
+ 	const ignoredImporters = /* @__PURE__ */ new Set();
++	const rootsKey = Array.isArray(subPackageRoots) ? subPackageRoots.join("\0") : "";
++	let cacheEntry = ctx && typeof ctx === "object" ? effectivePrefixCacheByCtx.get(ctx) : void 0;
++	if (!cacheEntry || cacheEntry.rootsKey !== rootsKey || cacheEntry.tester !== forceDuplicateTester || cacheEntry.relativeAbsoluteSrcRoot !== relativeAbsoluteSrcRoot) {
++		cacheEntry = {
++			rootsKey,
++			tester: forceDuplicateTester,
++			relativeAbsoluteSrcRoot,
++			cache: /* @__PURE__ */ new Map()
++		};
++		if (ctx && typeof ctx === "object") effectivePrefixCacheByCtx.set(ctx, cacheEntry);
++	}
+ 	const state = {
+-		cache: /* @__PURE__ */ new Map(),
++		cache: cacheEntry.cache,
+ 		stack: /* @__PURE__ */ new Set()
+ 	};
+ 	for (const importer of importers) {
+diff --git a/dist/realpathScope-71957dfa.mjs b/dist/realpathScope-71957dfa.mjs
+index 50777fd..9bf9199 100644
+--- a/dist/realpathScope-71957dfa.mjs
++++ b/dist/realpathScope-71957dfa.mjs
+@@ -1,10 +1,31 @@
+ import { realpathSync } from "node:fs";
+ // src/utils/realpathScope.ts
+ let activePaths;
+-/** 仅在同步图遍历中复用成功的真实路径解析；不跨事件、构建或异步边界保留。 */
++let buildPaths;
++let buildScopeCount = 0;
++function beginBuildRealpathCache() {
++	buildScopeCount += 1;
++	buildPaths ??= /* @__PURE__ */ new Map();
++	let released = false;
++	return () => {
++		if (released) return;
++		released = true;
++		buildScopeCount = Math.max(0, buildScopeCount - 1);
++		if (buildScopeCount === 0) buildPaths = void 0;
++	};
++}
++function invalidateBuildRealpath(file) {
++	if (!buildPaths) return;
++	if (!file) {
++		buildPaths.clear();
++		return;
++	}
++	buildPaths.delete(file);
++}
++/** 仅在同步图遍历中复用成功的真实路径解析；若存在构建级作用域则复用构建级缓存。 */
+ function withRealpathScope(read) {
+ 	const previous = activePaths;
+-	activePaths ??= /* @__PURE__ */ new Map();
++	activePaths ??= buildPaths ?? /* @__PURE__ */ new Map();
+ 	try {
+ 		return read();
+ 	} finally {
+@@ -13,10 +34,11 @@ function withRealpathScope(read) {
+ }
+ /** 失败保持原始异常语义，避免缺失文件在随后创建后仍命中失败缓存。 */
+ function resolveRealpath(file) {
+-	const cached = activePaths?.get(file);
++	const cached = activePaths?.get(file) ?? buildPaths?.get(file);
+ 	if (cached !== void 0) return cached;
+ 	const resolved = realpathSync.native(file);
+-	activePaths?.set(file, resolved);
++	if (activePaths) activePaths.set(file, resolved);
++	if (buildPaths && buildPaths !== activePaths) buildPaths.set(file, resolved);
+ 	return resolved;
+ }
+-export { withRealpathScope as n, resolveRealpath as t };
++export { invalidateBuildRealpath as i, withRealpathScope as n, beginBuildRealpathCache as r, resolveRealpath as t };

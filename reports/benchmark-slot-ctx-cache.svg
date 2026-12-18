@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320" role="img" aria-label="weapp-vite 7.14.0 SlotCtx Cache Benchmark">
+  <defs>
+    <style>
+      .f { font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="980" height="320" fill="#ffffff" />
+  <text x="490" y="36" text-anchor="middle" class="f" font-size="13.5" font-weight="600" fill="#222222">nativeSlotContext: true (Nested &lt;slot&gt; + provide/inject)</text>
+  <rect x="315" y="50" width="11" height="11" rx="2" fill="#8e24ff" />
+  <text x="331" y="60" class="f" font-size="12" fill="#333333">SlotCtx Cache (1.00)</text>
+  <rect x="480" y="50" width="11" height="11" rx="2" fill="#579d5f" />
+  <text x="496" y="60" class="f" font-size="12" fill="#333333">weapp-vite 7.14.0 (vanilla)</text>
+  <line x1="200.0" y1="76" x2="200.0" y2="262" stroke="#333333" stroke-width="1.2" />
+  <text x="200.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">0.00</text>
+  <line x1="292.0" y1="76" x2="292.0" y2="262" stroke="#e0e0e0" stroke-width="1" />
+  <text x="292.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">1.00</text>
+  <line x1="384.0" y1="76" x2="384.0" y2="262" stroke="#e0e0e0" stroke-width="1" />
+  <text x="384.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">2.00</text>
+  <line x1="476.0" y1="76" x2="476.0" y2="262" stroke="#e0e0e0" stroke-width="1" />
+  <text x="476.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">3.00</text>
+  <line x1="568.0" y1="76" x2="568.0" y2="262" stroke="#e0e0e0" stroke-width="1" />
+  <text x="568.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">4.00</text>
+  <line x1="660.0" y1="76" x2="660.0" y2="262" stroke="#e0e0e0" stroke-width="1" />
+  <text x="660.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">5.00</text>
+  <line x1="752.0" y1="76" x2="752.0" y2="262" stroke="#e0e0e0" stroke-width="1" />
+  <text x="752.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">6.00</text>
+  <line x1="844.0" y1="76" x2="844.0" y2="262" stroke="#e0e0e0" stroke-width="1" />
+  <text x="844.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">7.00</text>
+  <line x1="936.0" y1="76" x2="936.0" y2="262" stroke="#e0e0e0" stroke-width="1" />
+  <text x="936.0" y="280" text-anchor="middle" class="f" font-size="11.5" fill="#444444">8.00</text>
+  <text x="188" y="103.0" text-anchor="end" class="f" font-size="12" fill="#222222">Cold Build (wv build)</text>
+  <rect x="200" y="86" width="92.0" height="11" rx="2" fill="#8e24ff" />
+  <text x="298.0" y="95.5" class="f" font-size="10.5" fill="#666666">7.06s</text>
+  <rect x="200" y="101" width="332.6" height="11" rx="2" fill="#579d5f" />
+  <text x="538.6" y="110.5" class="f" font-size="10.5" fill="#666666">25.51s (3.61x)</text>
+  <text x="188" y="149.0" text-anchor="end" class="f" font-size="12" fill="#222222">Dev Cold Start (wv dev)</text>
+  <rect x="200" y="132" width="92.0" height="11" rx="2" fill="#8e24ff" />
+  <text x="298.0" y="141.5" class="f" font-size="10.5" fill="#666666">5.64s</text>
+  <rect x="200" y="147" width="411.7" height="11" rx="2" fill="#579d5f" />
+  <text x="617.7" y="156.5" class="f" font-size="10.5" fill="#666666">25.25s (4.48x)</text>
+  <text x="188" y="195.0" text-anchor="end" class="f" font-size="12" fill="#222222">Watch · shared/context.ts</text>
+  <rect x="200" y="178" width="92.0" height="11" rx="2" fill="#8e24ff" />
+  <text x="298.0" y="187.5" class="f" font-size="10.5" fill="#666666">3.15s</text>
+  <rect x="200" y="193" width="594.8" height="11" rx="2" fill="#579d5f" />
+  <text x="800.8" y="202.5" class="f" font-size="10.5" fill="#666666">20.38s (6.47x)</text>
+  <text x="188" y="241.0" text-anchor="end" class="f" font-size="12" fill="#222222">Watch · single page (avg ×3)</text>
+  <rect x="200" y="224" width="92.0" height="11" rx="2" fill="#8e24ff" />
+  <text x="298.0" y="233.5" class="f" font-size="10.5" fill="#666666">1.43s</text>
+  <rect x="200" y="239" width="104.2" height="11" rx="2" fill="#579d5f" />
+  <text x="310.2" y="248.5" class="f" font-size="10.5" fill="#666666">1.62s (1.13x)</text>
+  <text x="490" y="308" text-anchor="middle" class="f" font-size="11" fill="#666666">Relative time (1.00 = optimized, lower is better) · weapp-vite@7.14.0 · Node v26.15.1 · 537/537 dist files SHA-256 identical</text>
+</svg>

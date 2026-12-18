@@ -1,0 +1,9 @@
+{
+  "desc": "Minimal sitemap for weapp-vite build performance reproduction",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "weapp-vite-perf",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal reproduction & benchmark for weapp-vite + @wevu/compiler build and dev-watch performance on multi-part <slot> + nativeSlotContext projects",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "postinstall": "wv prepare",
+    "dev": "wv dev",
+    "build": "wv build",
+    "bench": "node scripts/bench.mjs",
+    "bench:no-slot-ctx": "NATIVE_SLOT_CONTEXT=false node scripts/bench.mjs",
+    "bench:compare": "node scripts/bench-compare.mjs",
+    "bench:render": "node scripts/render-report.mjs",
+    "bench:profile": "node scripts/bench.mjs --cpu-prof",
+    "verify:output": "node scripts/verify-output.mjs"
+  },
+  "dependencies": {
+    "wevu": "7.14.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0",
+    "weapp-vite": "7.14.0"
+  }
+}

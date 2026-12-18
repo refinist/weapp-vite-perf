@@ -1,0 +1,6 @@
+export { default as Group13 } from './host.vue'
+export { default as Group13SlotA } from './slot-a.vue'
+export { default as Group13SlotB } from './slot-b.vue'
+export { default as Group13SlotC } from './slot-c.vue'
+export { default as Group13SlotD } from './slot-d.vue'
+export { default as Group13SlotE } from './slot-e.vue'
